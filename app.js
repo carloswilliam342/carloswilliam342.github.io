@@ -33,7 +33,7 @@ const projectMedia = new Map([
     live: 'https://fabrica.ifma.edu.br/dsc/', access: 'As ferramentas de pesquisa exigem uma conta.',
   }],
   ['UmBora', {
-    image: 'umbora', alt: 'Tela de cadastro e acesso do aplicativo de caronas UmBora', portrait: true,
+    image: 'umbora', alt: 'Tela de cadastro e acesso do aplicativo de caronas UmBora', contain: true,
   }],
   ['carloswilliam342.github.io', {
     image: 'portfolio', alt: 'Página inicial do portfólio de Carlos William',
@@ -49,8 +49,35 @@ const projectMedia = new Map([
     image: 'mario', alt: 'Jogo de navegador com o personagem saltando em uma fase com obstáculos',
   }],
   ['diagramas-uml', {
-    image: 'uml', alt: 'Diagrama UML das classes e relações de uma biblioteca', portrait: true,
+    image: 'uml', alt: 'Diagrama UML das classes e relações de uma biblioteca', contain: true,
   }],
+  // Capturas de execuções locais e materiais dos repositórios.
+  ["Aplicacao-web-ii", { image: "aplicacao-web-ii", alt: "Rota inicial do servidor Express retornando Hello World na execução local", contain: true }],
+  ["aplicativoquizzWilliam", { image: "aplicativoquizzwilliam", alt: "Tela do protótipo Quizz Beta exibida na execução local do aplicativo", contain: true }],
+  ["app_task", { image: "app_task", alt: "Tela de acesso do aplicativo de tarefas em Ruby on Rails na instância local" }],
+  ["atividade-programa-o-disp-moveis", { image: "atividade-programa-o-disp-moveis", alt: "Contador exibindo o valor três após usar o botão Incrementar na execução local", contain: true }],
+  ["Aula-poo", { image: "aula-poo", alt: "Saída de execução do exercício de matrizes em Java" }],
+  ["Aula-web-II", { image: "aula-web-ii", alt: "Saída do exercício de funções JavaScript com os valores calculados na execução" }],
+  ["avaliacao-estatistica", { image: "avaliacao-estatistica", alt: "Gráfico de distribuição de frequência dos tempos gerado pelo exercício em Python", contain: true }],
+  ["buttons-react-native", { image: "buttons-react-native", alt: "Tela local que compara os efeitos de toque de botões em React Native", contain: true }],
+  ["calculadora-de-rankeada", { image: "calculadora-de-rankeada", alt: "Saída de execução da calculadora de saldo e patente em JavaScript" }],
+  ["Classe-de-tipo-do-heroi", { image: "classe-de-tipo-do-heroi", alt: "Saída de execução do exercício de classes e ataques de heróis em JavaScript" }],
+  ["Classificador-nivel-de-heroi", { image: "classificador-nivel-de-heroi", alt: "Resultado do classificador de nível por experiência em JavaScript" }],
+  ["contador-de-palavras", { image: "contador-de-palavras", alt: "Frequências calculadas pelo programa em Python para duas páginas HTML de exemplo locais" }],
+  ["cursoqa", { image: "cursoqa", alt: "Fluxo de trabalho do exercício de garantia de qualidade, extraído do PDF do repositório", contain: true }],
+  ["dio-lab-open-source", { image: "dio-lab-open-source", alt: "Guia público do desafio Profile README do laboratório open source da DIO" }],
+  ["estoque-ads", { image: "estoque-ads", alt: "Mensagem de boas-vindas exibida pelo servidor Express do protótipo de estoque", contain: true }],
+  ["estrutura-de-dados-listas", { image: "estrutura-de-dados-listas", alt: "Saída de execução das inserções, remoções e cálculos em uma lista encadeada em Java" }],
+  ["lab-natty-or-not", { image: "lab-natty-or-not", alt: "README público do laboratório da DIO sobre inteligência artificial generativa" }],
+  ["prova-web-ii", { image: "prova-web-ii", alt: "Saída de execução do exercício de transformação de letras em JavaScript" }],
+  ["python-basico", { image: "python-basico", alt: "Saída de dois testes do exercício de operadores com valores informados ao programa Python" }],
+  ["React-native", { image: "react-native", alt: "Linha do tempo do aplicativo React Native exibida na execução local", contain: true }],
+  ["sistema-de-notas", { image: "sistema-de-notas", alt: "Listagem do sistema de notas executado com registros fictícios em um banco local" }],
+  ["sistema-escola", { image: "sistema-escola", alt: "Saída de execução do menu principal do sistema escolar em C" }],
+  ["sistema-estoque", { image: "sistema-estoque", alt: "Tela de listagem de produtos do sistema de estoque em execução local" }],
+  ["Site-loja-aula-web-ii", { image: "site-loja-aula-web-ii", alt: "Página da loja de exemplo servida pela aplicação Express em execução local", contain: true }],
+  ["Status-bar-react-native", { image: "status-bar-react-native", alt: "Tela do exercício de StatusBar em React Native, executada localmente na web", contain: true }],
+  ["tiktok-diario", { image: "tiktok-diario", alt: "Quadro do episódio sobre o triângulo de Kanizsa renderizado pelo código original do projeto", contain: true }],
 ]);
 
 const languageColors = new Map([
@@ -99,7 +126,7 @@ function githubUrl(name) {
 
 function projectCover(media, title) {
   const src = `./assets/prints/${media.image}.webp`;
-  const cover = element('a', `project-cover${media.portrait ? ' project-cover-portrait' : ''}`);
+  const cover = element('a', `project-cover${media.contain ? ' project-cover-contained' : ''}`);
   cover.href = src;
   cover.target = '_blank';
   cover.rel = 'noopener noreferrer';

@@ -96,7 +96,7 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.12; font-weight: 75
 .project-cover:focus-visible { outline-offset: -4px; }
 .project-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .22s ease-out; }
 .project-cover:hover img { transform: scale(1.025); }
-.project-cover-portrait img { object-fit: contain; object-position: center; }
+.project-cover-contained img { object-fit: contain; object-position: center; }
 .category { color: var(--blue); margin-bottom: 7px; font-size: .77rem; font-weight: 650; }
 .card-body { padding: 18px; display: flex; flex-direction: column; align-items: start; flex: 1; min-width: 0; }
 .card-body h3 { font-size: 1.2rem; font-weight: 750; line-height: 1.25; letter-spacing: -.032em; overflow-wrap: anywhere; }
