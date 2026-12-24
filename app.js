@@ -38,6 +38,7 @@ const featuredGrid = byId('featured-grid');
 const dialog = byId('project-dialog');
 const collator = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
 let repositories = window.PORTFOLIO_REPOSITORIES;
+const initialDescriptions = new Map(repositories.map(({ name, description }) => [name, description]));
 let currentPage = 1;
 
 function element(tag, className = '', value = '') {
@@ -134,7 +135,7 @@ function renderFeatured() {
 function buildRepositoryCard(repo) {
   const highlight = featured.get(repo.name);
   const title = element('h3', '', highlight?.title ?? repo.name);
-  const description = element('p', '', highlight?.summary ?? repo.description ?? 'Sem descrição no GitHub.');
+  const summary = highlight?.summary || repo.description?.trim();
   const meta = element('span', 'repo-meta');
   if (repo.language) {
     const dot = element('span', 'language-dot');
@@ -150,7 +151,9 @@ function buildRepositoryCard(repo) {
   const actions = element('div', 'card-links');
   actions.append(meta, link);
   const body = element('div', 'card-body');
-  body.append(title, description, actions);
+  body.append(title);
+  if (summary) body.append(element('p', '', summary));
+  body.append(actions);
   const card = element('article', 'repo-card');
   card.append(body);
   return card;
@@ -226,7 +229,8 @@ async function refreshRepositories() {
       if (!Array.isArray(batch)) return;
       for (const repo of batch) {
         if (repo.visibility !== 'public' || repo.owner?.login !== owner || typeof repo.name !== 'string') continue;
-        live.push({ name: repo.name, description: repo.description, language: repo.language, homepage: repo.homepage,
+        const description = repo.description?.trim() || initialDescriptions.get(repo.name) || null;
+        live.push({ name: repo.name, description, language: repo.language, homepage: repo.homepage,
           pushed: repo.pushed_at, topics: repo.topics ?? [], archived: repo.archived, fork: repo.fork });
       }
       if (batch.length < 100) break;

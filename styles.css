@@ -118,7 +118,7 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.12; font-weight: 75
 .results-count { color: var(--muted); font-size: .83rem; margin: 14px 0; }
 .repo-card .card-body { min-height: 150px; }
 .repo-card .card-body h3 { font-size: 1.05rem; }
-.repo-card .card-body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 11px; }
+.repo-card .card-body p { margin-bottom: 11px; }
 .repo-meta { color: var(--muted); font-size: .77rem; display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; min-width: 0; }
 .repo-meta + .repo-link { margin-left: auto; flex: 0 0 auto; }
 .language-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--language, var(--blue)); }
