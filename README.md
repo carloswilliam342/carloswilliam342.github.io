@@ -1,6 +1,6 @@
 # Portfólio de Carlos William
 
-Site estático com três projetos em destaque e um catálogo pesquisável dos repositórios públicos de [@carloswilliam342](https://github.com/carloswilliam342). O catálogo carrega a cópia inicial de `projects.js` e consulta a API pública do GitHub ao abrir a página. Se a consulta falhar ou atingir o limite da API, o visitante ainda pode explorar a cópia inicial.
+Site estático com uma seleção de projetos de [@carloswilliam342](https://github.com/carloswilliam342), com destaque para o ERP multi-tenant PROJETAR. A seleção é pesquisável por projeto ou tecnologia.
 
 ## Prévia local
 
@@ -17,6 +17,6 @@ Os caminhos relativos permitem publicar também no endereço de um repositório 
 ## Personalização
 
 - `index.html` contém a apresentação e os links do perfil.
-- `app.js` contém a seleção de destaques, os textos e o mapa `projectMedia`, que associa repositórios a prints e endereços públicos conferidos.
-- `projects.js` contém a cópia inicial dos metadados públicos. A consulta ao GitHub traz os repositórios novos sem exigir uma nova publicação do site.
-- `styles.css` define o visual e `assets/prints/` guarda as capturas reais, incluindo interfaces locais, saídas de terminal, gráficos e materiais dos repositórios. Os cartões ganham a ação **Testar ao vivo** quando o mapa contém um endereço publicado para o projeto.
+- `projects.js` define quais projetos aparecem, a ordem da seleção, as capturas e os links públicos. Marque `featured` para incluir um projeto nos destaques. Preencha `repository` somente para um repositório público e `live` para um endereço publicado.
+- `app.js` renderiza os cartões e controla a busca, os filtros e os detalhes dos destaques.
+- `styles.css` define o visual e `assets/prints/` guarda as capturas reais dos projetos selecionados.
