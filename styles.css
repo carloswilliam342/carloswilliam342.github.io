@@ -92,20 +92,23 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.12; font-weight: 75
 .feature-card, .repo-card { min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; }
 .feature-card { overflow: clip; }
 .feature-card:focus-within, .repo-card:focus-within { border-color: #667cc5; }
-.project-cover { position: relative; overflow: hidden; background: #171b3e; aspect-ratio: 1.9; border-bottom: 1px solid var(--border); }
-.project-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; transition: transform .32s ease-out; }
-.feature-card:hover .project-cover img { transform: scale(1.04); }
-.category { position: absolute; top: 12px; left: 12px; border: 1px solid #8798d163; border-radius: 6px; padding: 4px 8px; color: #f1f4ff; background: #0b1126e8; font-size: .7rem; font-weight: 650; }
+.project-cover { display: block; flex: 0 0 auto; overflow: hidden; background: #182137; aspect-ratio: 1.7; border-radius: 14px 14px 0 0; border-bottom: 1px solid var(--border); }
+.project-cover:focus-visible { outline-offset: -4px; }
+.project-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .22s ease-out; }
+.project-cover:hover img { transform: scale(1.025); }
+.project-cover-portrait img { object-fit: contain; object-position: center; }
+.category { color: var(--blue); margin-bottom: 7px; font-size: .77rem; font-weight: 650; }
 .card-body { padding: 18px; display: flex; flex-direction: column; align-items: start; flex: 1; min-width: 0; }
 .card-body h3 { font-size: 1.2rem; font-weight: 750; line-height: 1.25; letter-spacing: -.032em; overflow-wrap: anywhere; }
 .card-body p { color: var(--muted); font-size: .87rem; margin: 8px 0 15px; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 15px; padding: 0; list-style: none; }
 .tags li { border: 1px solid #354264; border-radius: 5px; color: #c4d0f2; background: #171f33; padding: 2px 7px; font-size: .72rem; }
-.card-links { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.text-button { padding: 6px 0; background: transparent; border: 0; }
+.project-actions { margin-top: auto; width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.project-actions .button { min-height: 40px; padding-inline: 12px; font-size: .82rem; }
+.button-live { background: #182956; color: #e3ebff; border-color: #415995; }
+.button-live:hover { background: #253b74; border-color: var(--blue); }
+.text-button { padding: 6px 0; margin: 0 0 7px; background: transparent; border: 0; }
 .text-button:hover { color: var(--text); }
-.repo-link { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); }
-.repo-link:hover { color: var(--text); border-color: var(--blue); }
 
 .catalog-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, .36fr) minmax(175px, .36fr); gap: 10px; }
 .search-box { display: flex; gap: 12px; align-items: center; padding-inline: 15px; }
@@ -119,8 +122,7 @@ h2 { font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.12; font-weight: 75
 .repo-card .card-body { min-height: 150px; }
 .repo-card .card-body h3 { font-size: 1.05rem; }
 .repo-card .card-body p { margin-bottom: 11px; }
-.repo-meta { color: var(--muted); font-size: .77rem; display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; min-width: 0; }
-.repo-meta + .repo-link { margin-left: auto; flex: 0 0 auto; }
+.repo-meta { color: var(--muted); font-size: .77rem; display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; min-width: 0; margin-bottom: 12px; }
 .language-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--language, var(--blue)); }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 17px; margin-top: 21px; color: var(--muted); font-size: .86rem; }
 .pagination .button { min-height: 39px; }
@@ -139,7 +141,6 @@ dialog::backdrop { background: #040712bd; backdrop-filter: blur(5px); }
 dialog h2 { margin: 8px 44px 10px 0; font-size: 2rem; overflow-wrap: anywhere; }
 dialog p { color: var(--muted); margin-block: 0 17px; overflow-wrap: anywhere; }
 dialog .detail-category { margin-bottom: 6px; font-size: .8rem; color: var(--blue); }
-dialog .detail-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .close-button { position: absolute; top: 13px; right: 13px; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--background); font-size: 1.55rem; line-height: 1; }
 .close-button:hover { border-color: var(--blue); }
 

@@ -4,22 +4,52 @@ const owner = 'carloswilliam342';
 const pageSize = 9;
 const featured = new Map([
   ['Sinapse_api', {
-    title: 'Sinapse', category: 'Educação inclusiva', image: 'sinapse',
+    title: 'Sinapse', category: 'Educação inclusiva',
     summary: 'API para acompanhar rotinas pedagógicas e gerar atividades com IA para alunos neurodivergentes.',
     detail: 'A API da Sinapse organiza dados e rotinas pedagógicas e integra o Gemini para auxiliar na criação de atividades. O repositório contém o backend da plataforma.',
     technologies: ['TypeScript', 'Express', 'PostgreSQL'],
   }],
   ['Sistema-DSC', {
-    title: 'Sistema DSC', category: 'Pesquisa qualitativa', image: 'dsc',
+    title: 'Sistema DSC', category: 'Pesquisa qualitativa',
     summary: 'Plataforma que ajuda pesquisadores a analisar relatos individuais e construir discursos coletivos.',
     detail: 'A plataforma segue a metodologia do Discurso do Sujeito Coletivo. Ela recebe relatos individuais, ajuda a identificar ideias centrais e gera relatórios comparativos com exportação em PDF e Excel.',
     technologies: ['JavaScript', 'Express', 'MySQL'],
   }],
   ['UmBora', {
-    title: 'UmBora', category: 'Mobilidade', image: 'umbora',
+    title: 'UmBora', category: 'Mobilidade',
     summary: 'Aplicativo que conecta motoristas e passageiros para organizar caronas.',
     detail: 'UmBora reúne o aplicativo móvel, a API e o banco de dados em um monorepo. O app usa React Native e Expo, com uma API Express e PostgreSQL.',
     technologies: ['React Native', 'Expo', 'PostgreSQL'],
+  }],
+]);
+
+const projectMedia = new Map([
+  ['Sinapse_api', {
+    image: 'sinapse', alt: 'Tela de acesso à plataforma de educação inclusiva Sinapse',
+    live: 'https://plataforma-sinapse-alpha.vercel.app/', access: 'A área interna exige uma conta.',
+  }],
+  ['Sistema-DSC', {
+    image: 'dsc', alt: 'Página inicial da plataforma DSC do IFMA',
+    live: 'https://fabrica.ifma.edu.br/dsc/', access: 'As ferramentas de pesquisa exigem uma conta.',
+  }],
+  ['UmBora', {
+    image: 'umbora', alt: 'Tela de cadastro e acesso do aplicativo de caronas UmBora', portrait: true,
+  }],
+  ['carloswilliam342.github.io', {
+    image: 'portfolio', alt: 'Página inicial do portfólio de Carlos William',
+    live: 'https://carloswilliam342.github.io/',
+  }],
+  ['portfolio_william', {
+    image: 'portfolio-original', alt: 'Tela inicial da primeira versão do portfólio de Carlos William',
+  }],
+  ['memory-game', {
+    image: 'memory', alt: 'Tabuleiro do jogo da memória com cartas, nome do jogador e cronômetro',
+  }],
+  ['mario-game', {
+    image: 'mario', alt: 'Jogo de navegador com o personagem saltando em uma fase com obstáculos',
+  }],
+  ['diagramas-uml', {
+    image: 'uml', alt: 'Diagrama UML das classes e relações de uma biblioteca', portrait: true,
   }],
 ]);
 
@@ -67,13 +97,34 @@ function githubUrl(name) {
   return `https://github.com/${owner}/${encodeURIComponent(name)}`;
 }
 
-function homepageUrl(homepage) {
-  try {
-    const url = new URL(homepage);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
+function projectCover(media, title) {
+  const src = `./assets/prints/${media.image}.webp`;
+  const cover = element('a', `project-cover${media.portrait ? ' project-cover-portrait' : ''}`);
+  cover.href = src;
+  cover.target = '_blank';
+  cover.rel = 'noopener noreferrer';
+  cover.setAttribute('aria-label', `Ampliar print de ${title}`);
+  const shot = element('img');
+  shot.src = src;
+  shot.alt = media.alt;
+  shot.loading = 'lazy';
+  shot.decoding = 'async';
+  shot.addEventListener('error', () => cover.remove(), { once: true });
+  cover.append(shot);
+  return cover;
+}
+
+function projectActions(repo, title, media) {
+  const actions = element('div', 'project-actions');
+  if (media?.live) {
+    const live = externalLink(media.live, 'button button-live', 'Testar ao vivo', 'external');
+    live.setAttribute('aria-label', `Testar ao vivo: ${title}`);
+    actions.append(live);
   }
+  const source = externalLink(githubUrl(repo.name), 'button button-border', 'GitHub', 'github');
+  source.setAttribute('aria-label', `GitHub: ${title}`);
+  actions.append(source);
+  return actions;
 }
 
 function tags(values) {
@@ -85,14 +136,13 @@ function tags(values) {
 
 function showDetails(repo, highlight) {
   const content = byId('dialog-content');
+  const media = projectMedia.get(repo.name);
   const title = element('h2', '', highlight.title);
   title.id = 'dialog-title';
-  const actions = element('div', 'detail-actions');
-  actions.append(externalLink(githubUrl(repo.name), 'button button-primary', 'Ver no GitHub', 'github'));
-  const homepage = homepageUrl(repo.homepage);
-  if (homepage) actions.append(externalLink(homepage, 'button button-border', 'Abrir site', 'external'));
   content.replaceChildren(element('p', 'detail-category', highlight.category), title,
-    element('p', '', highlight.detail), tags(highlight.technologies), actions);
+    element('p', '', highlight.detail), tags(highlight.technologies));
+  if (media?.access) content.append(element('p', '', media.access));
+  content.append(projectActions(repo, highlight.title, media));
   dialog.showModal();
 }
 
@@ -103,14 +153,8 @@ function renderFeatured() {
     if (!repo) continue;
 
     const card = element('article', 'feature-card');
-    const cover = element('div', 'project-cover');
-    const image = element('img');
-    image.src = `./assets/${highlight.image}.webp`;
-    image.alt = '';
-    image.width = 720;
-    image.height = 480;
-    image.loading = 'lazy';
-    cover.append(image, element('span', 'category', highlight.category));
+    const media = projectMedia.get(name);
+    if (media?.image) card.append(projectCover(media, highlight.title));
 
     const title = element('h3', '', highlight.title);
     const details = element('button', 'section-link text-button', 'Ver projeto');
@@ -118,14 +162,10 @@ function renderFeatured() {
     details.setAttribute('aria-label', `Ver projeto ${highlight.title}`);
     details.append(icon('right'));
     details.addEventListener('click', () => showDetails(repo, highlight));
-    const link = externalLink(githubUrl(name), 'repo-link', '', 'github');
-    link.setAttribute('aria-label', `Código de ${highlight.title} no GitHub`);
-    const actions = element('div', 'card-links');
-    actions.append(details, link);
-
     const body = element('div', 'card-body');
-    body.append(title, element('p', '', highlight.summary), tags(highlight.technologies), actions);
-    card.append(cover, body);
+    body.append(element('span', 'category', highlight.category), title, element('p', '', highlight.summary),
+      tags(highlight.technologies), details, projectActions(repo, highlight.title, media));
+    card.append(body);
     cards.push(card);
   }
   featuredGrid.replaceChildren(...cards);
@@ -134,7 +174,8 @@ function renderFeatured() {
 
 function buildRepositoryCard(repo) {
   const highlight = featured.get(repo.name);
-  const title = element('h3', '', highlight?.title ?? repo.name);
+  const title = highlight?.title ?? repo.name;
+  const media = projectMedia.get(repo.name);
   const summary = highlight?.summary || repo.description?.trim();
   const meta = element('span', 'repo-meta');
   if (repo.language) {
@@ -146,15 +187,13 @@ function buildRepositoryCard(repo) {
   if (repo.fork) meta.append(document.createTextNode(repo.language ? ' · Fork' : 'Fork'));
   if (repo.archived) meta.append(document.createTextNode(meta.textContent ? ' · Arquivado' : 'Arquivado'));
 
-  const link = externalLink(githubUrl(repo.name), 'repo-link', '', 'external');
-  link.setAttribute('aria-label', `Abrir ${title.textContent} no GitHub`);
-  const actions = element('div', 'card-links');
-  actions.append(meta, link);
   const body = element('div', 'card-body');
-  body.append(title);
+  body.append(element('h3', '', title));
   if (summary) body.append(element('p', '', summary));
-  body.append(actions);
+  if (meta.textContent) body.append(meta);
+  body.append(projectActions(repo, title, media));
   const card = element('article', 'repo-card');
+  if (media?.image) card.append(projectCover(media, title));
   card.append(body);
   return card;
 }

@@ -17,6 +17,6 @@ Os caminhos relativos permitem publicar também no endereço de um repositório 
 ## Personalização
 
 - `index.html` contém a apresentação e os links do perfil.
-- `app.js` contém a seleção de destaques e os textos de cada projeto em destaque.
+- `app.js` contém a seleção de destaques, os textos e o mapa `projectMedia`, que associa repositórios a prints e endereços públicos conferidos.
 - `projects.js` contém a cópia inicial dos metadados públicos. A consulta ao GitHub traz os repositórios novos sem exigir uma nova publicação do site.
-- `styles.css` define o visual e `assets/` guarda as capas da vitrine.
+- `styles.css` define o visual e `assets/prints/` guarda as capturas reais dos projetos. Os cartões ganham a ação **Testar ao vivo** quando o mapa contém um endereço publicado para o projeto.
