@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="Portfólio de Carlos William Rocha Almeida. Explore projetos de software para web, mobile, educação e pesquisa.">
+  <title>Carlos William | Portfólio de desenvolvimento</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="preload" href="./assets/orbita.webp" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./projects.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="inicio">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>carlos<span class="brand-accent">.william</span></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#destaques">Destaques</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <a class="button button-border header-github" href="https://github.com/carloswilliam342" target="_blank" rel="noopener noreferrer"><span class="icon icon-github" aria-hidden="true"></span> GitHub <span class="icon icon-external" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="role"><span aria-hidden="true"></span> Desenvolvedor de software</p>
+        <h1 id="hero-title">Carlos<br><span>William</span></h1>
+        <p class="hero-description">Desenvolvo aplicações web, APIs e apps móveis. Aqui reúno meus projetos, da educação inclusiva à mobilidade.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projetos">Explorar projetos <span class="icon icon-down" aria-hidden="true"></span></a>
+          <a class="button button-border" href="https://github.com/carloswilliam342" target="_blank" rel="noopener noreferrer"><span class="icon icon-github" aria-hidden="true"></span> Ver GitHub</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <img src="./assets/orbita.webp" alt="" width="900" height="900" fetchpriority="high">
+        <span class="art-corner corner-top"></span><span class="art-corner corner-bottom"></span>
+      </div>
+    </section>
+
+    <div class="shell profile-strip">
+      <a class="profile-handle" href="https://github.com/carloswilliam342" target="_blank" rel="noopener noreferrer"><span class="icon icon-github" aria-hidden="true"></span> @carloswilliam342 <span class="icon icon-external" aria-hidden="true"></span></a>
+      <p><strong id="repo-total">39</strong> repositórios públicos</p>
+      <p class="profile-fields">Web <span></span> Mobile <span></span> APIs</p>
+    </div>
+
+    <section class="shell section featured" id="destaques" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <div><h2 id="featured-title">Projetos em destaque</h2><p>Educação inclusiva, pesquisa qualitativa e mobilidade.</p></div>
+        <a class="section-link" href="#projetos">Todos os projetos <span class="icon icon-right" aria-hidden="true"></span></a>
+      </div>
+      <div class="feature-grid" id="featured-grid"></div>
+    </section>
+
+    <section class="shell section catalog" id="projetos" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><h2 id="catalog-title">Todos os projetos</h2><p>Explore meus repositórios públicos no GitHub.</p></div>
+      </div>
+      <form class="catalog-controls" id="catalog-controls" role="search" aria-label="Buscar repositórios">
+        <label class="search-box"><span class="icon icon-search" aria-hidden="true"></span><span class="sr-only">Buscar por projeto ou tecnologia</span><input type="search" id="project-search" placeholder="Buscar por projeto ou tecnologia…" autocomplete="off"></label>
+        <label class="filter-box"><span class="sr-only">Filtrar por linguagem</span><select id="language-filter"><option value="">Todas as linguagens</option></select></label>
+        <label class="filter-box"><span class="sr-only">Ordenar projetos</span><select id="project-sort"><option value="featured">Destaques primeiro</option><option value="name">Nome (A–Z)</option></select></label>
+      </form>
+      <p class="results-count" id="results-count" role="status"></p>
+      <div class="repo-grid" id="repo-grid"></div>
+      <div class="empty" id="no-results" hidden>
+        <span class="icon icon-search" aria-hidden="true"></span><p>Nenhum projeto corresponde à busca.</p><button type="button" class="button button-border" id="clear-filters">Limpar filtros</button>
+      </div>
+      <div class="pagination" id="pagination" aria-label="Paginação de projetos" hidden>
+        <button type="button" class="button button-border" id="prev-page"><span class="icon icon-left" aria-hidden="true"></span> Anterior</button>
+        <span id="page-indicator"></span>
+        <button type="button" class="button button-border" id="next-page">Próxima <span class="icon icon-right" aria-hidden="true"></span></button>
+      </div>
+      <noscript><p>Ative o JavaScript para explorar o catálogo ou <a href="https://github.com/carloswilliam342?tab=repositories">veja os repositórios no GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="shell section" id="sobre" aria-labelledby="about-title">
+      <div class="about-panel">
+        <div class="about-mark" aria-hidden="true">&lt;/&gt;</div>
+        <div><h2 id="about-title">Sobre mim</h2><p>Sou Carlos William Rocha Almeida. Trabalho com aplicações web e mobile, APIs e bancos de dados. Meus projetos passam por educação inclusiva, pesquisa qualitativa e caronas.</p></div>
+        <a class="button button-border" href="https://github.com/carloswilliam342" target="_blank" rel="noopener noreferrer">Meu perfil no GitHub <span class="icon icon-external" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>Carlos William Rocha Almeida</span><a href="#inicio">Voltar ao topo <span class="icon icon-up" aria-hidden="true"></span></a></div>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="close-button" aria-label="Fechar detalhes" autofocus>×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
